@@ -13,6 +13,8 @@ export class HealthService {
    * every data call already has its own fallback.
    */
   ping(): void {
-    this.http.get(`${this.config.apiBaseUrl}/health/`).subscribe({ error: () => {} });
+    // /health/ lives at the server root, not under the /api prefix.
+    const root = this.config.apiBaseUrl.replace(/\/api\/?$/, '');
+    this.http.get(`${root}/health/`).subscribe({ error: () => {} });
   }
 }
